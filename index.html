@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0"/>
+
+  <title>Video Streaming Platform</title>
+
+  <link rel="icon" href="./favicon.ico">
+  
+  <link rel="stylesheet" href="./css/style.css">
+
+  <link rel="stylesheet" href="./css/player.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+</head>
+
+<body>
+
+<div class="video-container"
+     id="video-container">
+
+  <video id="video-player"></video>
+
+  <div class="controls-container">
+
+    <button
+      data-testid="play-pause-button"
+      id="playPauseBtn">
+      Play
+    </button>
+
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value="0"
+      id="progressBar"
+      data-testid="progress-bar">
+
+    <button
+      id="muteBtn"
+      data-testid="mute-button">
+      Mute
+    </button>
+
+    <input
+      type="range"
+      min="0"
+      max="1"
+      step="0.1"
+      value="1"
+      id="volumeSlider"
+      data-testid="volume-slider">
+
+    <select
+      id="qualitySelector"
+      data-testid="quality-selector">
+    </select>
+
+    <select
+      id="speedSelector"
+      data-testid="playback-speed-selector">
+
+      <option value="0.5">0.5x</option>
+      <option value="1" selected>1x</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2x</option>
+
+    </select>
+
+    <button
+      id="fullscreenBtn"
+      data-testid="fullscreen-button">
+      Fullscreen
+    </button>
+
+    <div
+      id="bitrateDisplay"
+      data-testid="current-bitrate-display">
+
+      Auto
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+window.HLS_MANIFEST_URL =
+"./hls/master.m3u8";
+</script>
+
+<script type="module" src="./js/app.js"></script>
+
+</body>
+</html>
